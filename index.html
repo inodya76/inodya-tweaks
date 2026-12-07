@@ -988,4 +988,995 @@ with open(path, 'w', encoding='utf-8') as f:
     f.write(html)
 
 import os
+print(os.path.getsize(path), 'bytes')"<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inodya Tweaks — Free PC Optimization Packs</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0B0F19',
+          panel: '#111827',
+          cyan: '#00F0FF',
+          emerald: '#10B981'
+        },
+        fontFamily: {
+          grotesk: ['"Space Grotesk"', 'sans-serif'],
+          inter: ['Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  body { background-color: #0B0F19; overflow-x: hidden; }
+
+  ::selection { background: rgba(0,240,255,.25); color: #fff; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0B0F19; }
+  ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 8px; border: 2px solid #0B0F19; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0,240,255,.4); }
+
+  /* Ambient background grid + glows */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+  .glow-orb {
+    position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .35;
+    pointer-events: none; animation: float 12s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  /* Glass card */
+  .glass {
+    background: linear-gradient(160deg, rgba(17,24,39,.85), rgba(11,15,25,.9));
+    border: 1px solid rgba(148,163,184,.12);
+    backdrop-filter: blur(12px);
+    transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s, box-shadow .3s;
+  }
+  .glass:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0,240,255,.35);
+    box-shadow: 0 0 0 1px rgba(0,240,255,.12), 0 18px 50px -12px rgba(0,240,255,.18), 0 0 60px -20px rgba(16,185,129,.25);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(120deg, #00F0FF, #10B981);
+    color: #0B0F19; font-weight: 700;
+    box-shadow: 0 0 24px -6px rgba(0,240,255,.6);
+    transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 40px -4px rgba(0,240,255,.8), 0 0 70px -10px rgba(16,185,129,.5); }
+  .btn-primary:active { transform: translateY(0) scale(.98); }
+  .btn-ghost {
+    border: 1px solid rgba(148,163,184,.25); color: #e2e8f0;
+    transition: border-color .3s, background .3s, transform .25s;
+  }
+  .btn-ghost:hover { border-color: rgba(0,240,255,.5); background: rgba(0,240,255,.06); transform: translateY(-2px); }
+
+  /* Filter tabs */
+  .tab-btn {
+    border: 1px solid rgba(148,163,184,.18); color: #94a3b8;
+    transition: all .3s cubic-bezier(.22,1,.36,1);
+  }
+  .tab-btn:hover { color: #fff; border-color: rgba(0,240,255,.4); }
+  .tab-btn.active {
+    background: linear-gradient(120deg, rgba(0,240,255,.15), rgba(16,185,129,.15));
+    border-color: rgba(0,240,255,.6); color: #00F0FF;
+    box-shadow: 0 0 20px -8px rgba(0,240,255,.5);
+  }
+
+  /* Card entrance animation */
+  .pack-card { animation: cardIn .55s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(24px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .pack-card.hidden-card { display: none; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* VirusTotal badge */
+  .vt-badge { border: 1px solid rgba(16,185,129,.4); color: #10B981; background: rgba(16,185,129,.08); }
+  .vt-badge:hover { background: rgba(16,185,129,.15); box-shadow: 0 0 16px -4px rgba(16,185,129,.5); }
+
+  /* Headline shimmer */
+  .grad-text {
+    background: linear-gradient(110deg, #fff 30%, #00F0FF 50%, #10B981 70%, #fff 90%);
+    background-size: 220% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 220% center; } }
+
+  /* FAQ accordion */
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height .45s cubic-bezier(.22,1,.36,1), opacity .35s; opacity: 0; }
+  .faq-item.open .faq-answer { max-height: 280px; opacity: 1; }
+  .faq-chevron { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-item { transition: border-color .3s; }
+  .faq-item.open, .faq-item:hover { border-color: rgba(0,240,255,.3); }
+
+  /* Modal */
+  #modalOverlay { backdrop-filter: blur(8px); }
+  .modal-panel { animation: modalIn .4s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(30px) scale(.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-panel.closing { animation: modalOut .25s ease-in both; }
+  @keyframes modalOut { to { opacity: 0; transform: translateY(20px) scale(.95); } }
+
+  /* Progress bar in modal */
+  .dl-bar { animation: fillBar 2.2s cubic-bezier(.3,.7,.4,1) forwards; }
+  @keyframes fillBar { from { width: 0%; } to { width: 100%; } }
+
+  /* Stat pulse dot */
+  .live-dot { animation: pulseDot 2s ease-in-out infinite; }
+  @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.5);} 50% { box-shadow: 0 0 0 7px rgba(16,185,129,0);} }
+
+  /* Step connectors (desktop) */
+  @media (min-width: 1024px) {
+    .step-connector::after {
+      content: ''; position: absolute; top: 34px; left: calc(50% + 44px); width: calc(100% - 88px);
+      height: 2px; background: linear-gradient(90deg, rgba(0,240,255,.4), rgba(16,185,129,.4));
+    }
+  }
+
+  .nav-blur { backdrop-filter: blur(16px); background: rgba(11,15,25,.72); border-bottom: 1px solid rgba(148,163,184,.08); }
+</style>
+</head>
+<body class="font-inter text-slate-300 antialiased">
+
+<!-- ======================= NAVBAR ======================= -->
+<nav class="fixed top-0 inset-x-0 z-50 nav-blur">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan to-emerald flex items-center justify-center shadow-[0_0_18px_-2px_rgba(0,240,255,.7)] group-hover:shadow-[0_0_26px_-2px_rgba(0,240,255,.9)] transition-shadow">
+          <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <span class="font-grotesk font-700 text-lg text-white tracking-tight">Inodya<span class="text-cyan"> Tweaks</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm">
+        <a href="#packs" class="text-slate-400 hover:text-cyan transition-colors">Free Packs</a>
+        <a href="#performance" class="text-slate-400 hover:text-cyan transition-colors">Performance</a>
+        <a href="#safety" class="text-slate-400 hover:text-cyan transition-colors">Safety Guide</a>
+        <a href="#faq" class="text-slate-400 hover:text-cyan transition-colors">FAQ</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#packs" class="btn-primary hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-grotesk">
+          Download Packs
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+        </a>
+        <button id="menuBtn" class="md:hidden text-slate-300 p-2" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-slate-800/60 nav-blur">
+    <div class="px-4 py-3 flex flex-col gap-1 text-sm">
+      <a href="#packs" class="mobile-link py-2.5 px-3 rounded-lg text-slate-300 hover:bg-white/5 hover:text-cyan transition-colors">Free Packs</a>
+      <a href="#performance" class="mobile-link py-2.5 px-3 rounded-lg text-slate-300 hover:bg-white/5 hover:text-cyan transition-colors">Performance</a>
+      <a href="#safety" class="mobile-link py-2.5 px-3 rounded-lg text-slate-300 hover:bg-white/5 hover:text-cyan transition-colors">Safety Guide</a>
+      <a href="#faq" class="mobile-link py-2.5 px-3 rounded-lg text-slate-300 hover:bg-white/5 hover:text-cyan transition-colors">FAQ</a>
+      <a href="#packs" class="mobile-link btn-primary mt-2 py-2.5 rounded-lg text-center font-grotesk text-sm">Download Packs</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================= HERO ======================= -->
+<header id="top" class="relative min-h-screen flex items-center justify-center pt-24 pb-16">
+  <div class="absolute inset-0 bg-grid"></div>
+  <div class="glow-orb w-[480px] h-[480px] bg-cyan/25 -top-40 -left-40"></div>
+  <div class="glow-orb w-[420px] h-[420px] bg-emerald/20 top-1/3 -right-32" style="animation-delay:-4s"></div>
+
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald/40 bg-emerald/10 text-emerald font-mono text-xs mb-8">
+      <span class="live-dot w-2 h-2 rounded-full bg-emerald"></span>
+      FREE &amp; OPEN PC OPTIMIZATION • BY INODYA
+    </div>
+
+    <h1 class="reveal font-grotesk font-700 text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.05] tracking-tight">
+      Boost Your <span class="grad-text">FPS.</span><br>Cut the <span class="grad-text">Bloat.</span>
+    </h1>
+
+    <p class="reveal mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+      Inodya's free, hand-tested optimization files, Windows debloat scripts, and gaming tweak packs — for smoother games, lower latency, and a faster Windows experience.
+    </p>
+
+    <div class="reveal mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#packs" class="btn-primary px-8 py-4 rounded-xl font-grotesk text-base w-full sm:w-auto flex items-center justify-center gap-2">
+        Browse Free Packs
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+      </a>
+      <a href="#safety" class="btn-ghost px-8 py-4 rounded-xl font-grotesk text-base w-full sm:w-auto text-center">Read the Safety Guide</a>
+    </div>
+
+    <div class="reveal mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-xs text-slate-500">
+      <span class="flex items-center gap-2"><svg class="w-4 h-4 text-cyan" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>100% Free</span>
+      <span class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/></svg>Tested &amp; Safe</span>
+      <span class="flex items-center gap-2"><svg class="w-4 h-4 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-2.6A12 12 0 0112 3a12 12 0 01-8.6 2.4A12 12 0 0012 21a12 12 0 008.6-15.6z"/></svg>VirusTotal Verified</span>
+    </div>
+  </div>
+
+  <a href="#packs" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-500 hover:text-cyan transition-colors" aria-label="Scroll down">
+    <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7-7-7m7 7V3"/></svg>
+  </a>
+</header>
+
+<!-- ======================= PACKS GRID ======================= -->
+<section id="packs" class="relative py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal text-center mb-12">
+      <p class="font-mono text-cyan text-xs tracking-[0.3em] mb-3">// FREE PACKS</p>
+      <h2 class="font-grotesk font-700 text-3xl sm:text-4xl text-white">Free Optimization Packs</h2>
+      <p class="mt-3 text-slate-400 max-w-xl mx-auto">Every pack is tested on real hardware, scanned on VirusTotal, and free forever. Pick your category and download.</p>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="reveal flex flex-wrap justify-center gap-2.5 mb-12" id="tabBar">
+      <button class="tab-btn active font-mono text-xs px-5 py-2.5 rounded-full" data-filter="all">All</button>
+      <button class="tab-btn font-mono text-xs px-5 py-2.5 rounded-full" data-filter="debloat">Windows and Emulator Debloat</button>
+      <button class="tab-btn font-mono text-xs px-5 py-2.5 rounded-full" data-filter="fps">Gaming FPS Boost tool</button>
+      <button class="tab-btn font-mono text-xs px-5 py-2.5 rounded-full" data-filter="network">Network &amp; Latency</button>
+      <button class="tab-btn font-mono text-xs px-5 py-2.5 rounded-full" data-filter="Mobile">Android &amp; iphone</button>
+    </div>
+
+    <!-- Cards -->
+    <div id="packGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card 1 -->
+      <article class="pack-card glass rounded-2xl p-6 flex flex-col reveal" data-category="fps">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-cyan/10 border border-cyan/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="font-mono text-[11px] text-slate-500">v3.0 • <span class="text-cyan">.ZIP</span></span>
+        </div>
+        <h3 class="font-grotesk font-600 text-lg text-white mb-2">Inodya Ultimate FPS Pack</h3>
+        <p class="text-sm text-slate-400 mb-4 leading-relaxed">The flagship all-in-one pack: GPU driver tuning, game-mode config, timer resolution and process priority tweaks in one installer.</p>
+        <ul class="text-sm space-y-2 mb-5">
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Higher average &amp; 1% low FPS in most titles</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">One-click rollback via included revert script</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Works on Windows 10 &amp; 11, any GPU brand</span></li>
+        </ul>
+        <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-800/70">
+          <span class="font-mono text-xs text-slate-500">24.6 MB</span>
+          <span class="vt-badge font-mono text-[10px] px-2.5 py-1 rounded-full cursor-default flex items-center gap-1.5">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>VirusTotal: 0/70
+          </span>
+        </div>
+        <div class="mt-4">
+  <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="btn-primary w-full py-3 rounded-xl font-grotesk text-sm flex items-center justify-center gap-2 cursor-pointer">
+    <span>Click to View Downloads</span>
+    <span>▼</span>
+  </button>
+
+  <div class="hidden mt-3 space-y-2 bg-black/40 p-3 rounded-xl border border-white/10">
+    <!-- File 1 -->
+    <a href=" https://www.mediafire.com/file/paln4gppd2teqei/optimzacion.zip/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>optimzacion.zip</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+
+    <!-- File 2 -->
+    <a href="https://www.mediafire.com/file/z6acoo08rd816m4/inodya_optimiz_all_FILES.zip/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>inodya_optimiz_all_FILES.zip</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+
+    <!-- File 3 -->
+    <a href="https://www.mediafire.com/file/g5z4f52ck7upn0k/inodya_V1_OPTIMIZE_PACK.rar/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>inodya_V1_OPTIMIZE_PACK.rar</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+
+    <!-- File 4 -->
+    <a href="PASTE_LINK_4" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>Extra_Pack_4.zip</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+
+    <!-- File 5 -->
+    <a href="PASTE_LINK_5" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>Extra_Pack_5.zip</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+  </div>
+</div>
+
+      </article>
+
+      <!-- Card 2 -->
+      <article class="pack-card glass rounded-2xl p-6 flex flex-col reveal" data-category="debloat" style="transition-delay:.05s">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-emerald/10 border border-emerald/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+          </div>
+          <span class="font-mono text-[11px] text-slate-500">v2.4 • <span class="text-emerald">.BAT</span></span>
+        </div>
+        <h3 class="font-grotesk font-600 text-lg text-white mb-2">MSI and bluestacks Deep Debloat Script</h3>
+        <p class="text-sm text-slate-400 mb-4 leading-relaxed">Removes telemetry, ads, bloatware, Copilot and background junk while keeping Windows Update and Store fully working.</p>
+        <ul class="text-sm space-y-2 mb-5">
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Dozens of unwanted services disabled safely</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Reclaim RAM and CPU headroom instantly</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Optional per-category prompts — nothing forced</span></li>
+        </ul>
+        <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-800/70">
+          <span class="font-mono text-xs text-slate-500">8.2 KB</span>
+          <span class="vt-badge font-mono text-[10px] px-2.5 py-1 rounded-full cursor-default flex items-center gap-1.5">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>VirusTotal: 0/70
+          </span>
+        </div>
+                <div class="mt-4">
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="btn-primary w-full py-3 rounded-xl font-grotesk text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <span>Click to View Downloads</span>
+            <span>▼</span>
+          </button>
+
+          <div class="hidden mt-3 space-y-2 bg-black/40 p-3 rounded-xl border border-white/10">
+            <!-- File 1 -->
+            <a href="https://www.mediafire.com/file/s7zxxtdzowgrsfg/BlueStacks_CPU_Priority.reg/file" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+              <span>MSI and BlueStacks_CPU_Priority</span>
+              <span class="text-cyan font-bold">Download ↗</span>
+            </a>
+
+            <!-- File 2 (Delete this block if you only have 1 link) -->
+            <a href="https://www.mediafire.com/file/dax4046w5dp2fd4/Emulator_Optimizer.exe/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+              <span>Emulator_optimizer</span>
+              <span class="text-cyan font-bold">Download ↗</span>
+            </a>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Card 3 -->
+      <article class="pack-card glass rounded-2xl p-6 flex flex-col reveal" data-category="fps network" style="transition-delay:.1s">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-cyan/10 border border-cyan/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="font-mono text-[11px] text-slate-500">v1.8 • <span class="text-cyan">.REG</span></span>
+        </div>
+        <h3 class="font-grotesk font-600 text-lg text-white mb-2">Zero-Delay Input &amp; Registry Tweaks</h3>
+        <p class="text-sm text-slate-400 mb-4 leading-relaxed">A curated registry file disabling mouse smoothing, fullscreen optimizations, Nagle's algorithm and DPC latency hogs.</p>
+        <ul class="text-sm space-y-2 mb-5">
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Snappier mouse &amp; keyboard response</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">True exclusive fullscreen behavior restored</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Double-click to apply, includes undo .REG</span></li>
+        </ul>
+        <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-800/70">
+          <span class="font-mono text-xs text-slate-500">3.1 KB</span>
+          <span class="vt-badge font-mono text-[10px] px-2.5 py-1 rounded-full cursor-default flex items-center gap-1.5">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>VirusTotal: 0/70
+          </span>
+        </div>
+        <button class="dl-btn btn-primary w-full mt-4 py-3 rounded-xl font-grotesk text-sm" data-pack="Zero-Delay Input & Registry Tweaks">Download Free</button>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="pack-card glass rounded-2xl p-6 flex flex-col reveal" data-category="fps">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-emerald/10 border border-emerald/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="font-mono text-[11px] text-slate-500">v2.1 • <span class="text-emerald">.CFG</span></span>
+        </div>
+        <h3 class="font-grotesk font-600 text-lg text-white mb-2">Competitive Game Configs <span class="text-slate-500 font-normal text-sm">(Minecraft / Valorant)</span></h3>
+        <p class="text-sm text-slate-400 mb-4 leading-relaxed">Pro-style config files for Minecraft and Valorant tuned for maximum visibility, stable frametimes and zero visual clutter.</p>
+        <ul class="text-sm space-y-2 mb-5">
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Boosted FPS without motion blur or clutter</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Optimized competitive visual settings</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Drag-and-drop install with path guide</span></li>
+        </ul>
+        <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-800/70">
+          <span class="font-mono text-xs text-slate-500">1.4 MB</span>
+          <span class="vt-badge font-mono text-[10px] px-2.5 py-1 rounded-full cursor-default flex items-center gap-1.5">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>VirusTotal: 0/70
+          </span>
+        </div>
+        <div class="mt-4">
+  <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="btn-primary w-full py-3 rounded-xl font-grotesk text-sm flex items-center justify-center gap-2 cursor-pointer">
+    <span>Click to View Downloads</span>
+    <span>▼</span>
+  </button>
+
+  <div class="hidden mt-3 space-y-2 bg-black/40 p-3 rounded-xl border border-white/10">
+    <!-- File 1: Minecraft Config -->
+    <a href="https://www.mediafire.com/file/f4y4oqvjh0jh7oc/PCBOY%25F0%259F%2592%2580_EXTREME_DEBLOAT_SECTION.zip/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>Minecraft_Competitive_CFG.zip</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+
+    <!-- File 2: Valorant Config -->
+    <a href="PASTE_VALORANT_MEDIAFIRE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>Valorant_FPS_Config.zip</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+  </div>
+</div>
+
+      </article>
+
+      <!-- Card 5 -->
+      <article class="pack-card glass rounded-2xl p-6 flex flex-col reveal" data-category="network" style="transition-delay:.05s">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-cyan/10 border border-cyan/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+          </div>
+          <span class="font-mono text-[11px] text-slate-500">v1.5 • <span class="text-cyan">.BAT</span></span>
+        </div>
+        <h3 class="font-grotesk font-600 text-lg text-white mb-2">Ultra-Low Ping Network Optimizer</h3>
+        <p class="text-sm text-slate-400 mb-4 leading-relaxed">Tuned TCP/IP stack, DNS flush, QoS and adapter settings that cut jitter and stabilize ping in competitive games.</p>
+        <ul class="text-sm space-y-2 mb-5">
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Lower &amp; more stable ping in-game</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Reduced packet jitter &amp; bufferbloat</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Full network settings backup first</span></li>
+        </ul>
+        <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-800/70">
+          <span class="font-mono text-xs text-slate-500">6.8 KB</span>
+          <span class="vt-badge font-mono text-[10px] px-2.5 py-1 rounded-full cursor-default flex items-center gap-1.5">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>VirusTotal: 0/70
+          </span>
+        </div>
+       <div class="mt-4">
+  <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="btn-primary w-full py-3 rounded-xl font-grotesk text-sm flex items-center justify-center gap-2 cursor-pointer">
+    <span>Click to View Downloads</span>
+    <span>▼</span>
+  </button>
+
+  <div class="hidden mt-3 space-y-2 bg-black/40 p-3 rounded-xl border border-white/10">
+    <!-- File 1 -->
+    <a href="https://www.mediafire.com/file/yv7q64m0tm2piz9/PCBOY_OPTIMIZER.bat/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>PCBOY_OPTIMIZER</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+
+    <!-- File 2 (Delete this block if you only have 1 link, or duplicate it if you have more) -->
+    <a href="PASTE_YOUR_MEDIAFIRE_LINK_2_HERE" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>Ping_Fix_Registry.rar</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+  </div>
+</div>
+
+      </article>
+
+      <!-- Card 6 -->
+      <article class="pack-card glass rounded-2xl p-6 flex flex-col reveal" data-category="debloat fps" style="transition-delay:.1s">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-emerald/10 border border-emerald/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <span class="font-mono text-[11px] text-slate-500">v1.2 • <span class="text-emerald">.POW</span></span>
+        </div>
+        <h3 class="font-grotesk font-600 text-lg text-white mb-2">High-Performance Power Plan</h3>
+        <p class="text-sm text-slate-400 mb-4 leading-relaxed">An unlocked .pow plan that keeps CPU cores parked at max boost with disabled idle throttling for desktop and gaming PCs.</p>
+        <ul class="text-sm space-y-2 mb-5">
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Consistent clock speeds, fewer frametime spikes</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Disabled core parking &amp; C-state drops</span></li>
+          <li class="flex gap-2"><span class="text-emerald">▸</span><span class="text-slate-300">Import via powercfg in one command</span></li>
+        </ul>
+        <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-800/70">
+          <span class="font-mono text-xs text-slate-500">4.0 KB</span>
+          <span class="vt-badge font-mono text-[10px] px-2.5 py-1 rounded-full cursor-default flex items-center gap-1.5">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>VirusTotal: 0/70
+          </span>
+        </div>
+        <div class="mt-4">
+  <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="btn-primary w-full py-3 rounded-xl font-grotesk text-sm flex items-center justify-center gap-2 cursor-pointer">
+    <span>Click to View Downloads</span>
+    <span>▼</span>
+  </button>
+
+  <div class="hidden mt-3 space-y-2 bg-black/40 p-3 rounded-xl border border-white/10">
+    <!-- File 1 -->
+    <a href="https://www.mediafire.com/file/5uz2670fs0fw04p/Inodya_Tweaks_-_Ultimate_High-Performance_Power_Plan.zip/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>Inodya_Ultimate_PowerPlan_and_Guide_txt</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+
+    <!-- File 2 (Delete this block if you only have 1 file) -->
+    <a href="PASTE_YOUR_MEDIAFIRE_LINK_2_HERE" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+      <span>v2_coming_soon</span>
+      <span class="text-cyan font-bold">Download ↗</span>
+    </a>
+  </div>
+</div>
+
+      </article>
+      <!-- MSI & BlueStacks Emulator Potato Graphics -->
+      <article class="pack-card glass rounded-2xl p-6 flex flex-col justify-between" data-category="all">
+        <div>
+          <!-- GLOWING ICON ON TOP -->
+          <div class="w-11 h-11 rounded-xl bg-cyan/10 border border-cyan/30 flex items-center justify-center text-cyan mb-4 shadow-[0_0_15px_-3px_rgba(0,240,255,0.4)]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan/10 text-cyan border border-cyan/30">EMULATOR TWEAK</span>
+            <span class="vt-badge px-2.5 py-1 rounded-full text-xs font-mono flex items-center gap-1.5">
+              <span>✓</span> 0/64 Clean
+            </span>
+          </div>
+
+          <h3 class="font-grotesk font-700 text-xl text-white mb-2">MSI &amp; BlueStacks Emulator Potato Graphics</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            Ultra-low texture configs, GLTools &amp; registry presets to eliminate frame drops and boost FPS on low-end PCs.
+          </p>
+
+          <ul class="space-y-2 text-xs text-slate-300 font-mono border-t border-white/10 pt-4">
+            <li class="flex items-center gap-2"><span class="text-emerald">▸</span> Potato Graphics &amp; Low-Res Configs</li>
+            <li class="flex items-center gap-2"><span class="text-emerald">▸</span> MSI App Player &amp; BlueStacks 5 Support</li>
+            <li class="flex items-center gap-2"><span class="text-emerald">▸</span> Zero Stutter &amp; Faster Render Pipeline</li>
+          </ul>
+        </div>
+
+        <!-- Click-to-Reveal MediaFire Dropdown -->
+        <div class="mt-4">
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="btn-primary w-full py-3 rounded-xl font-grotesk text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <span>Click to View Downloads</span>
+            <span>▼</span>
+          </button>
+
+          <div class="hidden mt-3 space-y-2 bg-black/40 p-3 rounded-xl border border-white/10">
+            <!-- File 1 -->
+            <a href="https://www.mediafire.com/file/5br8u3vrta6ry5i/NVIDIA_AND_AMD.zip/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+              <span>NVIDIA and AMD</span>
+              <span class="text-cyan font-bold">Download ↗</span>
+            </a>
+
+            <!-- File 2 -->
+            <a href="https://www.mediafire.com/file/umrfxsttsfo02gb/Intel_with_no_cpu.zip/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+              <span>Intel with no cpu</span>
+              <span class="text-cyan font-bold">Download ↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+      
+      <!-- Best Emulator for Low-End PC & Laptop -->
+      <article class="pack-card glass rounded-2xl p-6 flex flex-col justify-between" data-category="all">
+        <div>
+          <!-- Glowing Laptop/Emulator Icon -->
+          <div class="w-11 h-11 rounded-xl bg-cyan/10 border border-cyan/30 flex items-center justify-center text-cyan mb-4 shadow-[0_0_15px_-3px_rgba(0,240,255,0.4)]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan/10 text-cyan border border-cyan/30">LOW-END EMULATOR</span>
+            <span class="vt-badge px-2.5 py-1 rounded-full text-xs font-mono flex items-center gap-1.5">
+              <span>✓</span> 0/64 Clean
+            </span>
+          </div>
+
+          <h3 class="font-grotesk font-700 text-xl text-white mb-2">Best Emulator for Low-End PC &amp; Laptop</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            Lightweight Android emulator build pre-configured for 2GB–4GB RAM laptops and low-end PCs with zero lag.
+          </p>
+
+          <ul class="space-y-2 text-xs text-slate-300 font-mono border-t border-white/10 pt-4">
+            <li class="flex items-center gap-2"><span class="text-emerald">▸</span> Runs Smoothly on 2GB / 4GB RAM &amp; Integrated GPU</li>
+            <li class="flex items-center gap-2"><span class="text-emerald">▸</span> Pre-Tuned FPS &amp; Keymapping Profiles Included</li>
+            <li class="flex items-center gap-2"><span class="text-emerald">▸</span> Fast Boot &amp; Ultra-Low CPU Overhead</li>
+          </ul>
+        </div>
+
+        <!-- Click-to-Reveal MediaFire Dropdown -->
+        <div class="mt-4">
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="btn-primary w-full py-3 rounded-xl font-grotesk text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <span>Click to View Downloads</span>
+            <span>▼</span>
+          </button>
+
+          <div class="hidden mt-3 space-y-2 bg-black/40 p-3 rounded-xl border border-white/10">
+            <!-- File 1 -->
+            <a href="https://www.mediafire.com/file/xql6oylfet2324f/TurboStacks-Installer_4.230.10.1008_amd64_native.rar/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+              <span>TurboStacks Emulator</span>
+              <span class="text-cyan font-bold">Download ↗</span>
+            </a>
+
+            <!-- File 2 -->
+            <a href="https://www.mediafire.com/file/thpgz4anh7hxv0q/TurboStacks_Key_And_Hub.zip/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+              <span>emulator Settings_and_free fire key control</span>
+              <span class="text-cyan font-bold">Download ↗</span>
+            </a>
+              <a href="https://www.mediafire.com/file/bonjy7v356ud0gu/msi__5.12_for_low_end_.zip/file" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+              <span>msi_5.12 for low end devices</span>
+              <span class="text-cyan font-bold">Download ↗</span>
+            </a>
+            
+          </div>
+        </div>
+      </article>
+      <!-- New Card: Android & iPhone Optimize -->
+      <article class="pack-card glass rounded-2xl p-6 flex flex-col justify-between" data-category="all android iphone">
+        <div>
+          <!-- Glowing Smartphone Icon (Already on Top) -->
+          <div class="w-11 h-11 rounded-xl bg-cyan/10 border border-cyan/30 flex items-center justify-center text-cyan mb-4 shadow-[0_0_15px_-3px_rgba(0,240,255,0.4)]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+                        <!-- File 3 -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan/10 text-cyan border border-cyan/30">MOBILE OPTIMIZE</span>
+            <span class="vt-badge px-2.5 py-1 rounded-full text-xs font-mono flex items-center gap-1.5">
+              <span>✓</span> 0/64 Clean
+            </span>
+          </div>
+
+          <h3 class="font-grotesk font-700 text-xl text-white mb-2">Android &amp; iPhone Optimize</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            Mobile FPS configs, touch-response sensitivity boosters, and lag-fix tools for Android and iOS gaming.
+          </p>
+
+          <ul class="space-y-2 text-xs text-slate-300 font-mono border-t border-white/10 pt-4">
+            <li class="flex items-center gap-2"><span class="text-emerald">▸</span> 60/120 FPS Unlocker &amp; Smooth Configs</li>
+            <li class="flex items-center gap-2"><span class="text-emerald">▸</span> Faster Touch Response &amp; Sensitivity Settings</li>
+            <li class="flex items-center gap-2"><span class="text-emerald">▸</span> Supports Both Android &amp; iPhone (iOS)</li>
+          </ul>
+        </div>
+
+        <!-- Click-to-Reveal MediaFire Dropdown -->
+        <div class="mt-4">
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="btn-primary w-full py-3 rounded-xl font-grotesk text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <span>Click to View Downloads</span>
+            <span>▼</span>
+          </button>
+
+          <div class="hidden mt-3 space-y-2 bg-black/40 p-3 rounded-xl border border-white/10">
+            <!-- File 1: Android -->
+            <a href="PASTE_ANDROID_MEDIAFIRE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+              <span>Android_Optimize_Pack.zip</span>
+              <span class="text-cyan font-bold">Download ↗</span>
+            </a>
+
+            <!-- File 2: iPhone -->
+            <a href="PASTE_IPHONE_MEDIAFIRE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-white transition">
+              <span>iPhone_iOS_Optimize.zip</span>
+              <span class="text-cyan font-bold">Download ↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BEFORE / AFTER STATS ======================= -->
+<section id="performance" class="relative py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal glass rounded-3xl px-6 sm:px-12 py-12 relative overflow-hidden">
+      <div class="glow-orb w-72 h-72 bg-cyan/20 -top-24 -right-24"></div>
+      <div class="relative">
+        <p class="font-mono text-cyan text-xs tracking-[0.3em] text-center mb-2">// MEASURED RESULTS</p>
+        <h2 class="font-grotesk font-700 text-2xl sm:text-3xl text-white text-center mb-12">Before &amp; After Inodya Tweaks</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 text-center">
+          <div class="reveal">
+            <p class="font-mono font-700 text-4xl sm:text-5xl text-emerald">−38%</p>
+            <p class="mt-2 text-slate-400 text-sm">Background Processes</p>
+            <p class="font-mono text-[11px] text-slate-600 mt-1">after Deep Debloat</p>
+          </div>
+          <div class="reveal" style="transition-delay:.1s">
+            <p class="font-mono font-700 text-4xl sm:text-5xl text-cyan">+22%</p>
+            <p class="mt-2 text-slate-400 text-sm">1% Low FPS</p>
+            <p class="font-mono text-[11px] text-slate-600 mt-1">after Ultimate FPS Pack</p>
+          </div>
+          <div class="reveal" style="transition-delay:.2s">
+            <p class="font-mono font-700 text-4xl sm:text-5xl text-emerald">−15<span class="text-2xl">ms</span></p>
+            <p class="mt-2 text-slate-400 text-sm">Input Latency</p>
+            <p class="font-mono text-[11px] text-slate-600 mt-1">after Registry Tweaks</p>
+          </div>
+        </div>
+        <p class="relative mt-10 text-center font-mono text-[11px] text-slate-600">* Median across 120 community benchmark runs • Ryzen 5 / i5 systems • Windows 10 &amp; 11</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SAFETY GUIDE ======================= -->
+<section id="safety" class="relative py-24">
+  <div class="glow-orb w-96 h-96 bg-emerald/15 top-10 -left-40"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="reveal text-center mb-14">
+      <p class="font-mono text-emerald text-xs tracking-[0.3em] mb-3">// SAFETY FIRST</p>
+      <h2 class="font-grotesk font-700 text-3xl sm:text-4xl text-white">Create a Restore Point First</h2>
+      <p class="mt-3 text-slate-400 max-w-xl mx-auto">Every tweak on this site is tested and reversible — but taking 60 seconds to make a restore point means you can undo anything, anytime.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-6">
+      <!-- Step 1 -->
+      <div class="reveal step-connector relative text-center">
+        <div class="relative inline-flex items-center justify-center w-[68px] h-[68px] rounded-2xl glass mb-5">
+          <svg class="w-8 h-8 text-cyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span class="absolute -top-2 -right-2 font-mono text-[10px] bg-emerald text-ink font-700 w-5 h-5 rounded-full flex items-center justify-center">1</span>
+        </div>
+        <h3 class="font-grotesk font-600 text-white mb-2">Open System Protection</h3>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mx-auto">Press <span class="font-mono text-cyan bg-cyan/10 px-1.5 py-0.5 rounded">Win + R</span>, type <span class="font-mono text-cyan bg-cyan/10 px-1.5 py-0.5 rounded">SystemPropertiesProtection</span> and hit Enter.</p>
+      </div>
+      <!-- Step 2 -->
+      <div class="reveal step-connector relative text-center" style="transition-delay:.1s">
+        <div class="relative inline-flex items-center justify-center w-[68px] h-[68px] rounded-2xl glass mb-5">
+          <svg class="w-8 h-8 text-emerald" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="absolute -top-2 -right-2 font-mono text-[10px] bg-emerald text-ink font-700 w-5 h-5 rounded-full flex items-center justify-center">2</span>
+        </div>
+        <h3 class="font-grotesk font-600 text-white mb-2">Click "Create"</h3>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mx-auto">Under the Protection Settings for your C: drive, press <span class="font-mono text-emerald bg-emerald/10 px-1.5 py-0.5 rounded">Create…</span> and name it <span class="font-mono text-emerald bg-emerald/10 px-1.5 py-0.5 rounded">Pre-Tweaks</span>.</p>
+      </div>
+      <!-- Step 3 -->
+      <div class="reveal relative text-center" style="transition-delay:.2s">
+        <div class="relative inline-flex items-center justify-center w-[68px] h-[68px] rounded-2xl glass mb-5">
+          <svg class="w-8 h-8 text-cyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-2.6A12 12 0 0112 3a12 12 0 01-8.6 2.4A12 12 0 0012 21a12 12 0 008.6-15.6z"/></svg>
+          <span class="absolute -top-2 -right-2 font-mono text-[10px] bg-emerald text-ink font-700 w-5 h-5 rounded-full flex items-center justify-center">3</span>
+        </div>
+        <h3 class="font-grotesk font-600 text-white mb-2">Run Your Tweaks</h3>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mx-auto">Confirm the restore point completes, then run any Inodya pack with confidence. Roll back anytime via <span class="font-mono text-cyan bg-cyan/10 px-1.5 py-0.5 rounded">System Restore</span>.</p>
+      </div>
+    </div>
+
+    <div class="reveal mt-12 flex justify-center">
+      <a href="#faq" class="btn-ghost px-6 py-3 rounded-xl font-grotesk text-sm">Still unsure? Read the FAQ ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section id="faq" class="relative py-24">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="reveal text-center mb-12">
+      <p class="font-mono text-cyan text-xs tracking-[0.3em] mb-3">// FAQ</p>
+      <h2 class="font-grotesk font-700 text-3xl sm:text-4xl text-white">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div class="faq-item reveal glass rounded-2xl border border-slate-800">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-grotesk font-600 text-white">Are Inodya Tweaks files safe?</span>
+          <svg class="faq-chevron w-5 h-5 text-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="pb-6 text-sm text-slate-400 leading-relaxed">Yes. Every file is hand-reviewed, tested on multiple Windows 10/11 machines, and scanned on VirusTotal before each release (0/70 detections). Most packs also ship with revert scripts so you can undo everything. That said, always create a System Restore Point first — it takes under a minute.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal glass rounded-2xl border border-slate-800" style="transition-delay:.05s">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-grotesk font-600 text-white">How do I undo the tweaks?</span>
+          <svg class="faq-chevron w-5 h-5 text-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="pb-6 text-sm text-slate-400 leading-relaxed">Three ways: run the included revert script or undo .REG file in each pack, import the network/power backups created during installation, or restore your pre-tweak System Restore Point via Start → "Create a restore point" → System Restore. Nothing here is permanent.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal glass rounded-2xl border border-slate-800" style="transition-delay:.1s">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-grotesk font-600 text-white">Do these work on low-end PCs?</span>
+          <svg class="faq-chevron w-5 h-5 text-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="pb-6 text-sm text-slate-400 leading-relaxed">Absolutely — low-end systems often benefit the most. The debloat and power plan packs free up RAM and CPU that integrated graphics and weak CPUs desperately need, and the FPS pack scales tweaks based on your hardware. Everything runs on anything from old laptops to modern rigs.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal glass rounded-2xl border border-slate-800" style="transition-delay:.15s">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-grotesk font-600 text-white">Do you collect data or bundle adware?</span>
+          <svg class="faq-chevron w-5 h-5 text-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="pb-6 text-sm text-slate-400 leading-relaxed">Never. No installers, no telemetry, no bundled software, no accounts. Files are served as plain .ZIP / .BAT / .REG downloads, and the scripts are fully readable in any text editor so you can verify exactly what they do.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="relative border-t border-slate-800/70 pt-16 pb-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan to-emerald flex items-center justify-center">
+            <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="font-grotesk font-700 text-lg text-white">Inodya<span class="text-cyan"> Tweaks</span></span>
+        </div>
+        <p class="text-sm text-slate-500 leading-relaxed max-w-xs">Free, tested, VirusTotal-verified PC optimization files. Made for gamers, by a gamer.</p>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs text-slate-500 tracking-widest mb-4">SITE</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#packs" class="text-slate-400 hover:text-cyan transition-colors">Free Packs</a></li>
+          <li><a href="#performance" class="text-slate-400 hover:text-cyan transition-colors">Performance</a></li>
+          <li><a href="#safety" class="text-slate-400 hover:text-cyan transition-colors">Safety Guide</a></li>
+          <li><a href="#faq" class="text-slate-400 hover:text-cyan transition-colors">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs text-slate-500 tracking-widest mb-4">FOLLOW INODYA</h4>
+        <div class="flex gap-3">
+          <a href="#" aria-label="YouTube" class="btn-ghost w-11 h-11 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="btn-ghost w-11 h-11 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.6 6.7a5.1 5.1 0 01-3.6-4.2V2h-3.4v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 00-.9-.1 6.3 6.3 0 106.3 6.3V8.9a8.4 8.4 0 004.7 1.4V6.9c-.4 0-.8-.1-1.1-.2z"/></svg>
+          </a>
+          <a href="#" aria-label="Discord" class="btn-ghost w-11 h-11 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0015.4 3c-.2.4-.5.9-.6 1.3a18.3 18.3 0 00-5.6 0C8.9 3.9 8.7 3.4 8.5 3a19.7 19.7 0 00-4.9 1.5A20.4 20.4 0 00.1 18.1a19.9 19.9 0 006 3c.5-.7 1-1.4 1.4-2.2-.8-.3-1.5-.7-2.2-1.1l.5-.4a14.2 14.2 0 0012.4 0l.5.4c-.7.4-1.4.8-2.2 1.1.4.8.9 1.5 1.4 2.2a19.8 19.8 0 006-3A20.3 20.3 0 0020.3 4.4zM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-sm text-slate-500">Created by <span class="text-white font-medium">Inodya</span> • Inodya Tweaks</p>
+      <p class="font-mono text-[11px] text-slate-600">© 2026 Inodya Tweaks • All packs free forever</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================= DOWNLOAD MODAL ======================= -->
+<div id="modalOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/80 px-4">
+  <div id="modalPanel" class="modal-panel glass rounded-3xl max-w-md w-full p-8 relative border border-cyan/20">
+    <button id="modalClose" class="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors" aria-label="Close">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan to-emerald flex items-center justify-center mb-5 shadow-[0_0_30px_-6px_rgba(0,240,255,.8)]">
+      <svg class="w-7 h-7 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+    </div>
+
+    <h3 class="font-grotesk font-700 text-xl text-white">Download Started</h3>
+    <p id="modalPackName" class="font-mono text-xs text-cyan mt-1.5 mb-4">pack.zip</p>
+
+    <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+      <div class="dl-bar h-full bg-gradient-to-r from-cyan to-emerald rounded-full"></div>
+    </div>
+
+    <div class="rounded-xl border border-emerald/30 bg-emerald/5 p-4 mb-5 flex gap-3">
+      <svg class="w-5 h-5 text-emerald shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.9 4h13.8a2 2 0 001.8-2.9L13.8 4.1a2 2 0 00-3.6 0L3.1 16.1A2 2 0 004.9 19z"/></svg>
+      <p class="text-sm text-slate-300 leading-relaxed"><span class="text-emerald font-medium">Safety reminder:</span> create a System Restore Point before running any tweaks. It takes under 60 seconds and lets you undo everything.</p>
+    </div>
+
+    <a href="#safety" id="modalGuideLink" class="btn-primary block text-center w-full py-3 rounded-xl font-grotesk text-sm mb-3">View the 3-Step Safety Guide</a>
+    <button id="modalDismiss" class="btn-ghost w-full py-3 rounded-xl font-grotesk text-sm text-slate-400">Got It — Close</button>
+  </div>
+</div>
+
+<script>
+// ---------- Mobile menu ----------
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+// ---------- Reveal on scroll ----------
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ---------- Pack filtering ----------
+const tabBar = document.getElementById('tabBar');
+const cards = Array.from(document.querySelectorAll('.pack-card'));
+tabBar.addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filter = btn.dataset.filter;
+  cards.forEach((card, i) => {
+    const match = filter === 'all' || card.dataset.category.split(' ').includes(filter);
+    card.classList.toggle('hidden-card', !match);
+    if (match) {
+      card.style.animation = 'none';
+      void card.offsetWidth; // restart animation
+      card.style.animation = `cardIn .55s cubic-bezier(.22,1,.36,1) ${i * 0.05}s both`;
+    }
+  });
+});
+
+// ---------- FAQ accordion ----------
+document.querySelectorAll('.faq-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// ---------- Download modal ----------
+const overlay = document.getElementById('modalOverlay');
+const panel = document.getElementById('modalPanel');
+const packNameEl = document.getElementById('modalPackName');
+let barTimer = null;
+
+function openModal(packName) {
+  packNameEl.textContent = packName + ' — saving to Downloads…';
+  overlay.classList.remove('hidden');
+  overlay.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+  panel.classList.remove('closing');
+  const bar = panel.querySelector('.dl-bar');
+  bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+  // Auto-close after the simulated download completes
+  clearTimeout(barTimer);
+  barTimer = setTimeout(closeModal, 4200);
+}
+
+function closeModal() {
+  clearTimeout(barTimer);
+  panel.classList.add('closing');
+  setTimeout(() => {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+    document.body.style.overflow = '';
+  }, 240);
+}
+
+document.querySelectorAll('.dl-btn').forEach(btn => {
+  btn.addEventListener('click', () => openModal(btn.dataset.pack));
+});
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalDismiss').addEventListener('click', closeModal);
+document.getElementById('modalGuideLink').addEventListener('click', closeModal);
+overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.classList.contains('hidden')) closeModal(); });
+
+// ---------- Navbar shadow on scroll ----------
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('shadow-lg', window.scrollY > 10);
+}, { passive: true });
+</script>
+</body>
+</html>
+"""
+
+path = '/mnt/agents/output/inodya-tweaks.html'
+with open(path, 'w', encoding='utf-8') as f:
+    f.write(html)
+
+import os
 print(os.path.getsize(path), 'bytes')
